@@ -1,0 +1,25 @@
+name: Bursa Sniper Bot
+
+on:
+  schedule:
+    # Lari setiap 15 minit (Waktu Malaysia: Isnin-Jumaat, 9am - 5pm)
+    - cron: '*/15 1-9 * * 1-5'
+  workflow_dispatch: # Supaya hampa boleh tekan 'Play' manual kalau nak test
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Bot
+        run: python sniper_bot.py
